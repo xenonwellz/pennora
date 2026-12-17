@@ -1,4 +1,4 @@
-FROM oven/bun:1.3 AS build
+FROM oven/bun:1.4.4 AS build
 WORKDIR /app
 
 COPY package.json bun.lock ./
@@ -11,7 +11,7 @@ COPY . .
 
 RUN bun build apps/server/src/index.ts --outdir dist --target bun
 
-FROM oven/bun:1.3 AS runner
+FROM oven/bun:1.4.4 AS runner
 WORKDIR /app
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
